@@ -1,10 +1,32 @@
 import { Alert, Button, StyleSheet, Text, View } from "react-native";
+import { TextInput } from "react-native";
+import React, { useState } from "react";
 
 function BadgerRegisterScreen(props) {
+
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+
     return <View style={styles.container}>
         <Text style={{ fontSize: 36 }}>Join BadgerChat!</Text>
-        <Text>Hmmm... I should add inputs here!</Text>
-        <Button color="crimson" title="Signup" onPress={() => Alert.alert("Hmmm...", "This should do something!")} />
+        
+        <TextInput
+            style={{ height: 40, width: 300, borderColor: 'gray', borderWidth: 1 }}
+            placeholder="Username"
+            autoCapitalize="none"
+            onChangeText={(text) => setUsername(text)}
+            value={username}
+        />
+
+        <TextInput
+            style={{ height: 40, width: 300, borderColor: 'gray', borderWidth: 1 }}
+            placeholder="Password"
+            keyboardType="number-pad"
+            onChangeText={(text) => setPassword(text)}
+            value={password}
+        />
+
+        <Button color="crimson" title="Signup" onPress={() => props.handleSignup(username, password)} />
         <Button color="grey" title="Nevermind!" onPress={() => props.setIsRegistering(false)} />
     </View>;
 }
