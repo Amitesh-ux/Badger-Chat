@@ -90,7 +90,7 @@ function BadgerChatroomScreen(props) {
             console.error("Error retrieving JWT from SecureStore:", error);
         });
     };
-
+    
     const [currentUser, setCurrentUser] = useState("");
 
     useEffect(() => {
@@ -105,8 +105,8 @@ function BadgerChatroomScreen(props) {
             })
                 .then(response => response.json())
                 .then(result => {
-                    console.log(result);
-                    setCurrentUser(result.username);
+                    //console.log(result);
+                    setCurrentUser(result.user.username);
                 })
                 .catch(error => {
                     console.error("Error fetching current user:", error);
@@ -118,7 +118,7 @@ function BadgerChatroomScreen(props) {
 
     const deletePost = (id) => {
         SecureStore.getItemAsync('jwt').then(jwtData => {
-            fetch(`https://cs571api.cs.wisc.edu/rest/f24/hw9/messages/messages?id=${id}`, {
+            fetch(`https://cs571api.cs.wisc.edu/rest/f24/hw9/messages?id=${id}`, {
                 method: "DELETE",
                 headers: {
                     'Content-Type': 'application/json',
@@ -127,6 +127,7 @@ function BadgerChatroomScreen(props) {
                 }
             })
                 .then(response => {
+                    console.log(response.status);
                     if (response.status !== 200) {
                         throw new Error("Failed to delete message");
                     }
@@ -134,7 +135,7 @@ function BadgerChatroomScreen(props) {
                 }
                 )
                 .then(result => {
-                    //setMessages(prevMessages => prevMessages.filter(message => message.id !== id)); // GPT helped with this line
+                    //setMessages(prevMessages => prevMessages.filter(message => message.id !== id)); 
                     fetch(`https://cs571api.cs.wisc.edu/rest/f24/hw9/messages?chatroom=${props.name}`, { // TA gave idea of fetching messages again
                         method: "GET",
                         headers: {
@@ -174,6 +175,26 @@ function BadgerChatroomScreen(props) {
             <Button title="Add Post" onPress={() => setModalVisible(true)}/>
     */
 
+            /*
+            <View style={{ flex: 1 }}>
+            {messages.length === 0 ? (
+                <Text>No messages to display</Text>
+            ) : (
+                <FlatList
+                    data={messages}
+                    keyExtractor={item => item.id.toString()}
+                    renderItem={({ item }) => {
+                        //console.log("Current item:", item); // Log the item to the console
+                        //console.log("Current user:", currentUser); // Log the current user to the console
+                        //console.log(item.poster);
+                        return <BadgerChatMessage {...item} />//isPoster={item.poster === currentUser} deleting={() => deletePost(item.id)} />
+                    }}
+                />
+            )
+            }
+            */
+
+            // TA from office hours helped with passing props to BadgerChatMessage
     return (
         
         <View style={{ flex: 1 }}>
@@ -187,7 +208,7 @@ function BadgerChatroomScreen(props) {
                         //console.log("Current item:", item); // Log the item to the console
                         //console.log("Current user:", currentUser); // Log the current user to the console
                         //console.log(item.poster);
-                        return <BadgerChatMessage {...item} />//isPoster={item.poster === currentUser} deleting={() => deletePost(item.id)} />
+                        return <BadgerChatMessage {...item} deleting={deletePost} isPoster={currentUser} />
                     }}
                 />
             )

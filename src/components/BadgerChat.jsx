@@ -59,8 +59,8 @@ export default function App() {
             return;
         }
 
-        console.log(username);
-        console.log(pin);
+        //console.log(username);
+        //console.log(pin);
 
         fetch(`https://cs571api.cs.wisc.edu/rest/f24/hw9/login`, {
             method: "POST",
@@ -104,7 +104,7 @@ export default function App() {
                 //console.log(result);
                 setIsLoggedIn(true);
 
-                SecureStore.setItemAsync('jwt', result.token);
+                SecureStore.setItemAsync('jwt', result.token); // TA solution from office hours wasn't right, so GPT helped with this
 
                 //console.log("JWT Data: ", jwtData);
             })
@@ -135,8 +135,8 @@ export default function App() {
             return;
         }
 
-        console.log(username);
-        console.log(pin);
+        //console.log(username);
+        //console.log(pin);
 
         fetch(`https://cs571api.cs.wisc.edu/rest/f24/hw9/register`, {
             method: "POST",
@@ -192,9 +192,10 @@ export default function App() {
 
     function handleGuest() {
         setIsGuest(true);
-        setIsLoggedIn(false); // GPT showed me why we need to set isLoggedOut to false here
+        setIsLoggedIn(false); // TA showed me why we need to set isLoggedIn to false here
     }
 
+    // Got help with the Logout props passing code from Autopilot
     if (isLoggedIn) {
         return (
             <NavigationContainer>
@@ -205,7 +206,9 @@ export default function App() {
                             {(props) => <BadgerChatroomScreen name={chatroom} {...props} />}
                         </ChatDrawer.Screen>
                     ))}
-                    <ChatDrawer.Screen name="Logout" component={BadgerLogoutScreen} />
+                    <ChatDrawer.Screen name="Logout">
+                        {(props) => <BadgerLogoutScreen {...props} setIsLoggedIn={setIsLoggedIn} />}
+                    </ChatDrawer.Screen>
                 </ChatDrawer.Navigator>
             </NavigationContainer>
         );

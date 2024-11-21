@@ -2,16 +2,14 @@ import { Alert, Button, StyleSheet, Text, View } from "react-native";
 import { useEffect, useState } from "react";
 import * as SecureStore from 'expo-secure-store';
 import BadgerLoginScreen from "./BadgerLoginScreen";
-import { useNavigation } from "@react-navigation/native";
 
 function BadgerLogoutScreen(props) {
-
-    const navigation = useNavigation();
 
     const logout = () => {
 
         SecureStore.deleteItemAsync('jwt').then(() => {
-            navigation.navigate('BadgerLogin');
+            // Need to flip the switch to get the app to re-render according to Piazza
+            props.setIsLoggedIn(false);
         })
         .catch(error => {
             console.error("Error logging out:", error);
