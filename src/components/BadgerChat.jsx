@@ -12,6 +12,8 @@ import BadgerLogoutScreen from './screens/BadgerLogoutScreen';
 import BadgerLandingScreen from './screens/BadgerLandingScreen';
 import BadgerConversionScreen from './screens/BadgerConversionScreen';
 
+import { API_KEY } from '../../config';
+
 const ChatDrawer = createDrawerNavigator();
 
 export default function App() {
@@ -31,7 +33,7 @@ export default function App() {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',
-                        "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                        "X-CS571-ID": API_KEY,
                     },
                 });
                 const result = await chatrooms_temp.json();
@@ -44,10 +46,6 @@ export default function App() {
     }, []);
 
     function handleLogin(username, pin) {
-        // hmm... maybe this is helpful!
-
-        // I should really do a fetch to login first!
-
         if (!username || !pin) {
             console.error("Username and PIN are required.");
             return;
@@ -66,7 +64,7 @@ export default function App() {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
-                "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                "X-CS571-ID": API_KEY,
                 "Authorization": `Bearer ${SecureStore.getItemAsync("jwt")}`, // TA solution from office hours wasn't right, so GPT helped with this
             },
             body: JSON.stringify({
@@ -142,7 +140,7 @@ export default function App() {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json',
-                "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                "X-CS571-ID": API_KEY,
                 "Authorization": `Bearer ${SecureStore.getItemAsync("jwt")}`,
             },
             body: JSON.stringify({

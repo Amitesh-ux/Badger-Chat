@@ -6,6 +6,8 @@ import { TextInput } from "react-native-gesture-handler";
 import * as SecureStore from 'expo-secure-store';
 import BadgerChatMessage from "../helper/BadgerChatMessage";
 
+import { API_KEY } from "../../../config";
+
 function BadgerChatroomScreen(props) {
 
     const [messages, setMessages] = useState([]);
@@ -19,7 +21,7 @@ function BadgerChatroomScreen(props) {
             method: "GET",
             headers: {
                 'Content-Type': 'application/json',
-                "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                "X-CS571-ID": API_KEY,
                 "Authorization": `Bearer ${props.jwtData}`
             },
         })
@@ -39,7 +41,7 @@ function BadgerChatroomScreen(props) {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json',
-                    "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                    "X-CS571-ID": API_KEY,
                     "Authorization": `Bearer ${jwtData}`
                 },
                 body: JSON.stringify({
@@ -60,7 +62,7 @@ function BadgerChatroomScreen(props) {
                         method: "GET",
                         headers: {
                             'Content-Type': 'application/json',
-                            "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                            "X-CS571-ID": API_KEY,
                             "Authorization": `Bearer ${jwtData}`
                         },
                     } )
@@ -99,7 +101,7 @@ function BadgerChatroomScreen(props) {
                 method: "GET",
                 headers: {
                     'Content-Type': 'application/json',
-                    "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                    "X-CS571-ID": API_KEY,
                     "Authorization": `Bearer ${jwtData}`
                 }
             })
@@ -122,7 +124,7 @@ function BadgerChatroomScreen(props) {
                 method: "DELETE",
                 headers: {
                     'Content-Type': 'application/json',
-                    "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                    "X-CS571-ID": API_KEY,
                     "Authorization": `Bearer ${jwtData}`
                 }
             })
@@ -140,7 +142,7 @@ function BadgerChatroomScreen(props) {
                         method: "GET",
                         headers: {
                             'Content-Type': 'application/json',
-                            "X-CS571-ID": "bid_820552ba87961c4cd7272b7d536a00dfc01ab53350000fa3591c43a2b07b34e7",
+                            "X-CS571-ID": API_KEY,
                             "Authorization": `Bearer ${jwtData}`
                         },
                     })
